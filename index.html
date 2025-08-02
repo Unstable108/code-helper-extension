@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Helper - Chrome Extension Template</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/themes/prism.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>🤖 AI Code Helper</h2>
+                <p>Chrome Extension Template</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#overview" class="nav-link active" data-section="overview">Overview</a></li>
+                <li><a href="#template" class="nav-link" data-section="template">Extension Template</a></li>
+                <li><a href="#ai-integration" class="nav-link" data-section="ai-integration">AI Integration</a></li>
+                <li><a href="#platform-injection" class="nav-link" data-section="platform-injection">Platform Injection</a></li>
+                <li><a href="#optimization" class="nav-link" data-section="optimization">Optimization Tips</a></li>
+                <li><a href="#testing" class="nav-link" data-section="testing">Testing & Debug</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn btn--primary btn--full-width" id="downloadTemplate">
+                    📥 Download Template
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <div class="section-header">
+                    <h1>AI-Powered Chrome Extension for Coding Platforms</h1>
+                    <p class="section-description">Build a lightweight, memory-efficient Chrome extension that helps solve coding errors on LeetCode, GeeksforGeeks, and other platforms using free AI APIs.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h3>Lightweight & Fast</h3>
+                        <p>Optimized for minimal RAM and storage usage with efficient service workers</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>AI-Powered</h3>
+                        <p>Integrates with free AI APIs like Hugging Face, Google Gemini, and Cohere</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Platform Specific</h3>
+                        <p>Tailored injection strategies for LeetCode, GeeksforGeeks, and HackerRank</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Smart Debugging</h3>
+                        <p>Automatic error detection, code analysis, and optimization suggestions</p>
+                    </div>
+                </div>
+
+                <div class="quick-start">
+                    <h2>Quick Start Guide</h2>
+                    <ol class="quick-start-steps">
+                        <li>Download the complete extension template</li>
+                        <li>Get a free AI API key (Hugging Face recommended)</li>
+                        <li>Configure the API key in background.js</li>
+                        <li>Load the extension in Chrome Developer Mode</li>
+                        <li>Test on supported coding platforms</li>
+                    </ol>
+                </div>
+
+                <div class="supported-platforms">
+                    <h2>Supported Platforms</h2>
+                    <div class="platform-grid">
+                        <div class="platform-card">
+                            <h4>LeetCode</h4>
+                            <p>Online code editor, contests, problem solving</p>
+                            <span class="status status--success">Full Support</span>
+                        </div>
+                        <div class="platform-card">
+                            <h4>GeeksforGeeks</h4>
+                            <p>Practice problems, online IDE, educational content</p>
+                            <span class="status status--success">Full Support</span>
+                        </div>
+                        <div class="platform-card">
+                            <h4>HackerRank</h4>
+                            <p>Coding challenges, skill assessment, interviews</p>
+                            <span class="status status--success">Full Support</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Extension Template Section -->
+            <section id="template" class="content-section">
+                <div class="section-header">
+                    <h1>Complete Extension Template</h1>
+                    <p class="section-description">Production-ready Chrome Extension template with Manifest V3, optimized for performance and memory efficiency.</p>
+                </div>
+
+                <div class="file-tabs">
+                    <button class="tab-button active" data-file="manifest">manifest.json</button>
+                    <button class="tab-button" data-file="background">background.js</button>
+                    <button class="tab-button" data-file="content">content.js</button>
+                    <button class="tab-button" data-file="popup-html">popup.html</button>
+                    <button class="tab-button" data-file="popup-js">popup.js</button>
+                </div>
+
+                <div class="code-container">
+                    <div class="code-header">
+                        <span class="file-name" id="current-file">manifest.json</span>
+                        <button class="btn btn--sm btn--outline copy-btn">📋 Copy</button>
+                    </div>
+                    <pre class="code-block"><code id="code-content" class="language-json">{
+  "manifest_version": 3,
+  "name": "AI Code Helper",
+  "version": "1.0",
+  "description": "AI-powered coding assistant for LeetCode, GeeksforGeeks, and other platforms",
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://leetcode.com/*",
+        "https://www.geeksforgeeks.org/*",
+        "https://www.hackerrank.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI Code Helper"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["injected.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}</code></pre>
+                </div>
+            </section>
+
+            <!-- AI Integration Section -->
+            <section id="ai-integration" class="content-section">
+                <div class="section-header">
+                    <h1>AI API Integration</h1>
+                    <p class="section-description">Connect your extension to free AI APIs for intelligent code assistance and error debugging.</p>
+                </div>
+
+                <div class="api-grid">
+                    <div class="api-card">
+                        <h3>🤗 Hugging Face</h3>
+                        <p>Free tier with rate limits, supports multiple models</p>
+                        <div class="api-details">
+                            <span class="api-limit">Rate Limit: Few hundred requests/hour</span>
+                            <span class="status status--success">Recommended</span>
+                        </div>
+                    </div>
+                    <div class="api-card">
+                        <h3>🔮 Google Gemini</h3>
+                        <p>Free tier with 60 queries per minute</p>
+                        <div class="api-details">
+                            <span class="api-limit">Rate Limit: 60 queries/minute</span>
+                            <span class="status status--info">Good Option</span>
+                        </div>
+                    </div>
+                    <div class="api-card">
+                        <h3>💬 Cohere</h3>
+                        <p>Free tier available for text generation</p>
+                        <div class="api-details">
+                            <span class="api-limit">Rate Limit: Variable</span>
+                            <span class="status status--info">Alternative</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="integration-guide">
+                    <h2>Integration Steps</h2>
+                    <div class="steps-container">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h3>Get API Key</h3>
+                                <p>Sign up for a free account at <a href="https://huggingface.co" target="_blank">Hugging Face</a> and generate an API token</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h3>Configure Extension</h3>
+                                <p>Add your API key to the background.js file and configure the API endpoint</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h3>Test Integration</h3>
+                                <p>Test the API connection and ensure proper error handling</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Platform Injection Section -->
+            <section id="platform-injection" class="content-section">
+                <div class="section-header">
+                    <h1>Platform-Specific Injection</h1>
+                    <p class="section-description">Learn how to inject your AI assistant into different coding platforms with optimal selectors and strategies.</p>
+                </div>
+
+                <div class="platform-tabs">
+                    <button class="platform-tab active" data-platform="leetcode">LeetCode</button>
+                    <button class="platform-tab" data-platform="geeksforgeeks">GeeksforGeeks</button>
+                    <button class="platform-tab" data-platform="hackerrank">HackerRank</button>
+                </div>
+
+                <div class="platform-content">
+                    <div class="platform-info active" id="leetcode-info">
+                        <h3>LeetCode Integration</h3>
+                        <div class="selector-list">
+                            <div class="selector-item">
+                                <label>Code Editor:</label>
+                                <code>.monaco-editor textarea</code>
+                            </div>
+                            <div class="selector-item">
+                                <label>Problem Title:</label>
+                                <code>[data-cy='question-title']</code>
+                            </div>
+                            <div class="selector-item">
+                                <label>Submit Button:</label>
+                                <code>[data-cy='submit-code-btn']</code>
+                            </div>
+                            <div class="selector-item">
+                                <label>Error Container:</label>
+                                <code>.error-message</code>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="platform-info" id="geeksforgeeks-info">
+                        <h3>GeeksforGeeks Integration</h3>
+                        <div class="selector-list">
+                            <div class="selector-item">
+                                <label>Code Editor:</label>
+                                <code>.CodeMirror-code</code>
+                            </div>
+                            <div class="selector-item">
+                                <label>Problem Title:</label>
+                                <code>.problem-title</code>
+                            </div>
+                            <div class="selector-item">
+                                <label>Run Button:</label>
+                                <code>.run-code</code>
+                            </div>
+                            <div class="selector-item">
+                                <label>Error Container:</label>
+                                <code>.compile-error</code>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="platform-info" id="hackerrank-info">
+                        <h3>HackerRank Integration</h3>
+                        <div class="selector-list">
+                            <div class="selector-item">
+                                <label>Code Editor:</label>
+                                <code>.monaco-editor</code>
+                            </div>
+                            <div class="selector-item">
+                                <label>Problem Title:</label>
+                                <code>.challenge-title</code>
+                            </div>
+                            <div class="selector-item">
+                                <label>Submit Button:</label>
+                                <code>.submit-code</code>
+                            </div>
+                            <div class="selector-item">
+                                <label>Error Container:</label>
+                                <code>.error-message</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Optimization Section -->
+            <section id="optimization" class="content-section">
+                <div class="section-header">
+                    <h1>Performance Optimization</h1>
+                    <p class="section-description">Essential techniques to minimize memory usage and maximize performance of your Chrome extension.</p>
+                </div>
+
+                <div class="optimization-categories">
+                    <div class="category-card">
+                        <h3>🚀 Memory Optimization</h3>
+                        <ul class="optimization-list">
+                            <li>Use event-driven service workers</li>
+                            <li>Implement lazy loading of resources</li>
+                            <li>Efficient DOM manipulation</li>
+                            <li>Proper cleanup of event listeners</li>
+                            <li>Use chrome.storage API over localStorage</li>
+                        </ul>
+                    </div>
+                    <div class="category-card">
+                        <h3>⚡ Performance Best Practices</h3>
+                        <ul class="optimization-list">
+                            <li>Use event delegation for multiple listeners</li>
+                            <li>Implement debouncing for API calls</li>
+                            <li>Cache AI responses to avoid redundant requests</li>
+                            <li>Minimize DOM queries with element caching</li>
+                            <li>Use requestAnimationFrame for smooth UI</li>
+                        </ul>
+                    </div>
+                    <div class="category-card">
+                        <h3>📦 Size Optimization</h3>
+                        <ul class="optimization-list">
+                            <li>Use lightweight scripts and minimize dependencies</li>
+                            <li>Optimize images and assets</li>
+                            <li>Use Chrome's built-in APIs efficiently</li>
+                            <li>Implement content scripts carefully</li>
+                            <li>Remove unused code and assets</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testing Section -->
+            <section id="testing" class="content-section">
+                <div class="section-header">
+                    <h1>Testing & Debugging</h1>
+                    <p class="section-description">Complete guide to test, debug, and validate your AI coding assistant extension.</p>
+                </div>
+
+                <div class="testing-steps">
+                    <div class="test-section">
+                        <h3>🔧 Development Setup</h3>
+                        <ol>
+                            <li>Open Chrome and navigate to <code>chrome://extensions/</code></li>
+                            <li>Enable "Developer mode" in the top right</li>
+                            <li>Click "Load unpacked" and select your extension folder</li>
+                            <li>Verify the extension appears in the extensions list</li>
+                        </ol>
+                    </div>
+                    <div class="test-section">
+                        <h3>🧪 Testing Workflow</h3>
+                        <ol>
+                            <li>Navigate to a supported coding platform (LeetCode, etc.)</li>
+                            <li>Open a coding problem and verify the AI helper button appears</li>
+                            <li>Test the code analysis functionality</li>
+                            <li>Check the extension popup interface</li>
+                            <li>Verify API integration and error handling</li>
+                        </ol>
+                    </div>
+                    <div class="test-section">
+                        <h3>🐛 Common Issues & Solutions</h3>
+                        <div class="issues-list">
+                            <div class="issue-item">
+                                <strong>Extension not loading:</strong> Check manifest.json syntax and permissions
+                            </div>
+                            <div class="issue-item">
+                                <strong>Content script not injecting:</strong> Verify match patterns and run_at timing
+                            </div>
+                            <div class="issue-item">
+                                <strong>API calls failing:</strong> Check API key, rate limits, and CORS policies
+                            </div>
+                            <div class="issue-item">
+                                <strong>Memory leaks:</strong> Ensure proper cleanup of event listeners and timers
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.24.1/components/prism-markup.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
