@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>AI Code Helper - Settings</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 20px; max-width: 600px; margin: 0 auto; }
+        .section { margin-bottom: 30px; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        .section h3 { margin-top: 0; color: #333; }
+        label { display: block; margin-bottom: 5px; font-weight: 500; }
+        input, select, textarea { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 15px; }
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .saved { color: #28a745; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <h1>🤖 AI Code Helper Settings</h1>
+    
+    <div class="section">
+        <h3>API Configuration</h3>
+        <label for="apiProvider">AI Provider:</label>
+        <select id="apiProvider">
+            <option value="huggingface">Hugging Face (Recommended)</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="cohere">Cohere</option>
+        </select>
+        
+        <label for="apiKey">API Key:</label>
+        <input type="password" id="apiKey" placeholder="Enter your API key">
+        
+        <label for="apiEndpoint">Custom Endpoint (Optional):</label>
+        <input type="url" id="apiEndpoint" placeholder="https://api-inference.huggingface.co/models/...">
+    </div>
+    
+    <div class="section">
+        <h3>Analysis Preferences</h3>
+        <label>
+            <input type="checkbox" id="autoAnalyze"> Auto-analyze on error detection
+        </label>
+        <label>
+            <input type="checkbox" id="showNotifications"> Show notification alerts
+        </label>
+        <label>
+            <input type="checkbox" id="cacheResponses"> Cache AI responses (saves API calls)
+        </label>
+    </div>
+    
+    <div class="section">
+        <h3>Platform Settings</h3>
+        <label>
+            <input type="checkbox" id="enableLeetCode" checked> Enable on LeetCode
+        </label>
+        <label>
+            <input type="checkbox" id="enableGeeksforGeeks" checked> Enable on GeeksforGeeks
+        </label>
+        <label>
+            <input type="checkbox" id="enableHackerRank" checked> Enable on HackerRank
+        </label>
+    </div>
+    
+    <button id="saveBtn">💾 Save Settings</button>
+    <button id="resetBtn" style="background: #6c757d; margin-left: 10px;">🔄 Reset to Defaults</button>
+    
+    <div id="status"></div>
+    
+    <script src="options.js"></script>
+</body>
+</html>
